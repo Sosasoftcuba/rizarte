@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RizArte - Manualidades hechas con el corazón. Emprendimiento local de arte y manualidades. Público unisex, todas las edades.">
+  <meta name="theme-color" content="#0044cc">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="imagenes/iconos/logo.png">
+  <link rel="apple-touch-icon" href="imagenes/iconos/logo.png">
+  <title>RizArte - Manualidades hechas con el corazón</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- ============ CABECERA CON IMAGEN FIJA ============ -->
+<header class="cabecera">
+  <div class="header-hero">
+    <div class="header-hero__img" aria-hidden="true"></div>
+    <div class="header-hero__overlay" aria-hidden="true"></div>
+    <h1 class="header-hero__titulo">Manualidades RizArte</h1>
+  </div>
+</header>
+
+
+
+
+  <!-- ============ BARRA SUPERIOR: MIGAS + CONTACTO + FECHA ============ -->
+  <div class="barra-superior">
+    <div class="barra-superior__migas">
+      Estás aquí: <span>Inicio</span>
+    </div>
+    <div class="barra-superior__acciones">
+      <a class="boton-whatsapp" href="https://wa.me/5351XXXXXXX" target="_blank" rel="noopener"
+         title="Contactar por WhatsApp">
+        <img src="imagenes/iconos/whatsapp.svg" alt="WhatsApp">
+        Contactar via WhatsApp
+      </a>
+      <span class="barra-superior__fecha" data-fecha>Cargando fecha...</span>
+    </div>
+  </div>
+
+  <!-- ============ MENÚ DE NAVEGACIÓN (SUPERIOR) ============ -->
+  <nav class="menu-nav" aria-label="Menú principal">
+    <button class="menu-nav__toggle" type="button" aria-label="Abrir menú">
+      Menú <span>&#9776;</span>
+    </button>
+    <ul class="menu-nav__lista">
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="index.html">Inicio</a></li>
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="#articulos">Artículos</a></li>
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="contacto.html">Contacto</a></li>
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="acerca.html">Acerca de RizArte</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ LAYOUT PRINCIPAL: BODY + PANEL LATERAL ============ -->
+  <main class="contenedor layout">
+
+    <!-- BODY PRINCIPAL: 6 TARJETAS DE PRODUCTOS/INFO -->
+    <section class="contenido-principal" id="articulos">
+
+      <p class="tarjeta" style="text-align:center; margin-bottom:20px;">
+        Bienvenido a <strong>RizArte</strong>, donde cada manualidad está hecha con el corazón.
+        Toca cualquier producto para verlo en detalle, ver el precio y contactarnos por WhatsApp o correo.
+      </p>
+
+      <!-- PRODUCTO 01 -->
+      <article class="producto-fila">
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-01.jpg" alt="Producto 1"></div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Producto 01</span>
+          <h3 class="producto-fila__nombre">Llaveros</h3>
+          <p class="producto-fila__desc">Llaveros con formas de animalitos, ligeros y alegres. Ideales para regalo.</p>
+          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
+          <a class="producto-fila__enlace" href="productos/producto-01.html">Ver detalles</a>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 02 -->
+      <article class="producto-fila producto-fila--inversa">
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-02.jpg" alt="Producto 2"></div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Producto 02</span>
+          <h3 class="producto-fila__nombre">Lamparitas</h3>
+          <p class="producto-fila__desc">Producto hecho a mano con hilo de algodón, resistente y muy combinable.</p>
+          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
+          <a class="producto-fila__enlace" href="productos/producto-02.html">Ver detalles</a>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 03 -->
+      <article class="producto-fila">
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-03.jpg" alt="Producto 3"></div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Producto 03</span>
+          <h3 class="producto-fila__nombre">Flores artesanales sueltas</h3>
+          <p class="producto-fila__desc">Flores con diferentes variantes. Únicos, ninguno igual.</p>
+          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
+          <a class="producto-fila__enlace" href="productos/producto-03.html">Ver detalles</a>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 04 -->
+      <article class="producto-fila producto-fila--inversa">
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-04.jpg" alt="Producto 4"></div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Producto 04</span>
+          <h3 class="producto-fila__nombre">Flores artesanales con base</h3>
+          <p class="producto-fila__desc">Flores artesanales de tela con su macetica lista para empacar y regalar.</p>
+          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
+          <a class="producto-fila__enlace" href="productos/producto-04.html">Ver detalles</a>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 05 -->
+      <article class="producto-fila">
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-05.jpg" alt="Producto 5"></div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Producto 05</span>
+          <h3 class="producto-fila__nombre">Lamparitas con soporte</h3>
+          <p class="producto-fila__desc">Talla única, ideal para niños y adultos.</p>
+          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
+          <a class="producto-fila__enlace" href="productos/producto-05.html">Ver detalles</a>
+        </div>
+      </article>
+	  
+	  
+      <!-- PRODUCTO 04 -->
+      <article class="producto-fila producto-fila--inversa">
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-04.jpg" alt="Producto 4"></div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Producto 04</span>
+          <h3 class="producto-fila__nombre">Flores artesanales con base</h3>
+          <p class="producto-fila__desc">Flores artesanales de tela con su macetica lista para empacar y regalar.</p>
+          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
+          <a class="producto-fila__enlace" href="productos/producto-04.html">Ver detalles</a>
+        </div>
+      </article>
+	  
+      <!-- AQUI TERMINA LA LISTA DE articulos -->
+      <br><hr><br>
+      <!-- IMPORTANTE LEER (corregido: HTML válido) -->
+      <article class="producto-fila producto-fila--inversa">
+        <div class="producto-fila__img">
+          <img src="imagenes/iconos/logo-vertical.png" alt="Sobre los productos RizArte">
+        </div>
+        <div class="producto-fila__cuerpo">
+          <span class="producto-fila__numero">Importante leer</span>
+          <h3 class="producto-fila__nombre">Sobre los Productos</h3>
+          <p class="producto-fila__desc">
+            Todos los productos ofertados por <strong><em>Manualidades RizArte</strong></em> son confeccionados manualmente con
+            materiales reciclables o naturales. No usamos ningún producto industrial ni nada parecido.
+          </p>
+          <p class="producto-fila__desc">
+            Debido a la variación del costo de la materia prima (muy inestable en estos momentos),
+            los precios varían según su material. Le rogamos que nos disculpen. Si le interesa
+            algún producto, siempre puede contactarnos por WhatsApp.
+          </p>
+          <div class="producto-fila__precio">Precio: consultar por WhatsApp</div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ============ PANEL LATERAL ============ -->
+    <aside class="panel-lateral" aria-label="Panel lateral">
+
+      <!-- Logo grande de RizArte -->
+      <div class="panel-lateral__logo tarjeta">
+        <img src="imagenes/iconos/banner_RizArte.png" alt="Logo grande de RizArte" width="600" height="220">
+      </div>
+
+      <!-- Producto destacado -->
+      <div class="tarjeta">
+        <h3 class="tarjeta__titulo">Producto destacado</h3>
+        <img src="imagenes/productos/producto-01.jpg" alt="Producto destacado"
+             style="border-radius:8px; margin-bottom:10px;">
+        <p>Aretes de mostacilla coloridos tejidos a mano. Una de nuestras piezas favoritas para regalo.</p>
+        <a class="producto-fila__enlace" href="productos/producto-01.html">Ver más</a>
+      </div>
+
+      <!-- Video MP4 -->
+       <div class="tarjeta panel-video">
+        <h3 class="tarjeta__titulo">Mira nuestras manualidades</h3>
+        <video autoplay muted loop playsinline controls preload="metadata" poster="imagenes/gif/slide-1.jpg">
+          <source src="imagenes/video/manualidades.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+
+      <!-- Redes sociales -->
+      <div class="tarjeta">
+        <h3 class="tarjeta__titulo">Únete a nuestra comunidad</h3>
+        <div class="redes-panel">
+          <a class="redes-panel__boton" href="https://facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">
+            <img src="imagenes/iconos/facebook.svg" alt="Facebook">
+            <span>Visita nuestra página de Facebook<br><small>Síguenos y mira las novedades</small></span>
+          </a>
+          <a class="redes-panel__boton" href="https://wa.me/5351XXXXXXX" target="_blank" rel="noopener">
+            <img src="imagenes/iconos/whatsapp.svg" alt="WhatsApp">
+            <span>Únete al grupo de WhatsApp<br><small>Pedidos y consultas rápidas</small></span>
+          </a>
+          <a class="redes-panel__boton" href="https://t.me/@sosasoftcuba" target="_blank" rel="noopener">
+            <img src="imagenes/iconos/telegram.svg" alt="Telegram">
+            <span>Únete al grupo de Telegram<br><small>Canal de novedades y ofertas</small></span>
+          </a>
+        </div>
+      </div>
+
+    
+	  
+	   <!-- Lista de productos que se elaboran a pedido -->
+      <div class="ficha-card">
+        <h4>Productos Personalizados (Ver Artículos)</h4>
+      <ul>
+        <li class="menu-nav__item">01. Aretes coloridos</a></li>
+        <li class="menu-nav__item">02. Bolsos tejidos en ganchillo</a></li>
+        <li class="menu-nav__item">03. Llaveros de resina con flores</a></li>
+        <li class="menu-nav__item">04. Marco de fotos decorado</a></li>
+		<li class="menu-nav__item">05. Pulseras de macrame</a></li>
+        <li class="menu-nav__item">06. Cuadros pintados a mano</a></li>
+        <li class="menu-nav__item">07. Velas aromaticas artesanales</a></li>
+        <li class="menu-nav__item">08. Cajas decorativas pintadas</a></li>
+		<li class="menu-nav__item">09. Tazas personalizadas</a></li>
+        <li class="menu-nav__item">10. Coronas decorativas de tela</a></li>
+        <li class="menu-nav__item">11. Carteles de madera grabados</a></li>
+        <li class="menu-nav__item">12. Jabones artesanales naturales</a></li> 
+      </ul>
+	  <a class="boton-whatsapp" href="https://wa.me/5351XXXXXXX" target="_blank" rel="noopener"
+         title="Contactar por WhatsApp">
+        <img src="imagenes/iconos/whatsapp.svg" alt="WhatsApp">
+        Contactar vía whatsapp
+      </a>
+        </div>
+		  
+		  <!-- Ubicación en Google Maps (iframe embed, sin API key) -->
+      <div class="ficha-card">
+        <h4>Ubicación en Google Maps</h4>
+        <div class="mapa-ubicacion">
+          <iframe
+            src="https://www.google.com/maps?q=La+Habana,Cuba&output=embed"
+            width="100%" height="260"
+            style="border:0; display:block;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de RizArte en Google Maps">
+          </iframe>
+        </div>
+        <p style="font-size:0.85rem; color:var(--color-texto-suave); margin-top:8px;">
+          Zona de referencia: La Habana, Cuba.
+        </p>
+      </div>
+        
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ============ MENÚ DE NAVEGACIÓN (INFERIOR) ============ -->
+  <nav class="menu-nav" aria-label="Menú inferior">
+    <ul class="menu-nav__lista">
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="index.html">Inicio</a></li>
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="#articulos">Artículos</a></li>
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="contacto.html">Contacto</a></li>
+      <li class="menu-nav__item"><a class="menu-nav__enlace" href="acerca.html">Acerca de RizArte</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="pie">
+    <div class="pie__contenedor">
+      <div class="pie__bloque">
+        <div class="pie__logo">
+          <img src="imagenes/iconos/logo.png" alt="Logo RizArte" width="320" height="120">
+        </div>
+        <p>Manualidades hechas con el corazón. Emprendimiento local.</p>
+      </div>
+      <div class="pie__bloque">
+        <h3 class="pie__titulo">Redes Sociales</h3>
+        <div class="pie__redes">
+          <a href="https://facebook.com/" target="_blank" rel="noopener" title="Facebook"><img src="imagenes/iconos/facebook.svg" alt="Facebook"></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" title="Instagram"><img src="imagenes/iconos/instagram.svg" alt="Instagram"></a>
+          <a href="https://t.me/" target="_blank" rel="noopener" title="Telegram"><img src="imagenes/iconos/telegram.svg" alt="Telegram"></a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" title="YouTube"><img src="imagenes/iconos/youtube.svg" alt="YouTube"></a>
+          <a href="https://snapchat.com/" target="_blank" rel="noopener" title="Snapchat"><img src="imagenes/iconos/snapchat.svg" alt="Snapchat"></a>
+        </div>
+      </div>
+      <div class="pie__bloque">
+        <h3 class="pie__titulo">Contacto</h3>
+        <p class="pie__contacto">
+          <strong>WhatsApp:</strong> (+53) 51XX-XXXX<br>
+          <strong>Correo:</strong> <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a><br>
+          <strong>Messenger:</strong> Facebook Messenger<br>
+          <strong>Telegram:</strong> @RizArte
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="js/carrusel.js"></script>
+  <script src="js/fecha.js"></script>
+  <script src="js/navegacion.js"></script>
+  <script src="js/register-sw.js"></script>
+</body>
+</html>

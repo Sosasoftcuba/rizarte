@@ -1,0 +1,57 @@
+{
+  "name": "RizArte - Manualidades hechas con el corazon",
+  "short_name": "RizArte",
+  "description": "Emprendimiento local de manualidades y arte. Publico unisex, todas las edades.",
+  "lang": "es-VE",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF8E7",
+  "theme_color": "#845EC2",
+  "categories": ["shopping", "lifestyle", "education"],
+  "icons": [
+    {
+      "src": "imágenes/iconos/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imágenes/iconos/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imágenes/iconos/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "imágenes/iconos/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver productos",
+      "short_name": "Productos",
+      "url": "./index.html#articulos"
+    },
+    {
+      "name": "Contactar",
+      "short_name": "Contacto",
+      "url": "./contacto.html"
+    },
+    {
+      "name": "Acerca de RizArte",
+      "short_name": "Acerca",
+      "url": "./acerca.html"
+    }
+  ]
+}
