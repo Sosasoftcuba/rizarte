@@ -1,103 +1,75 @@
-/* =========================================================================
-   service-worker.js  —  Cache offline para RizArte (PWA instalable en Android)
-   Estrategia: cache-first con precarga de los archivos esenciales del sitio.
-   Compatibilidad: Firefox 115 soporta SW desde hace muchas versiones.
-   Nota: el SW vive en la raiz del sitio (RizArte/service-worker.js) para que
-   su scope cubra todo, incluido /productos/.
-   ========================================================================= */
-(function () {
-  "use strict";
+/* Service Worker · RizArte
+   - Precacha el app shell en la instalación.
+   - stale-while-revalidate para GET (sirve offline y refresca en segundo plano).
+   - Excluye video MP4, iframe de Google Maps y terceros (wa.me, facebook, t.me, youtube).
+   Requisito para que Chrome/Edge/Android ofrezcan "Instalar". */
+var CACHE = 'rizarte-v1';
+var APP_SHELL = [
+    './index.html',
+    './manifest.webmanifest',
+    './css/estilo.css',
+    './imagenes/iconos/logo.png',
+    './imagenes/iconos/logo-192.png',
+    './imagenes/iconos/logo-512.png',
+    './imagenes/iconos/logo.svg',
+    './imagenes/iconos/banner_RizArte.png',
+    './imagenes/iconos/facebook.svg',
+    './imagenes/iconos/whatsapp.svg',
+    './imagenes/iconos/telegram.svg',
+    './imagenes/iconos/instagram.svg',
+    './imagenes/iconos/youtube.svg',
+    './imagenes/iconos/snapchat.svg',
+    './imagenes/iconos/previa-rizarte.png'
+];
 
-  var VERSION = "v1.0.0";
-  var CACHE = "rizarte-" + VERSION;
+// Dominios que NUNCA se cachean (terceros / iframes / video pesado)
+var NO_CACHE_HOSTS = [
+    'google.com',
+    'youtube.com',
+    'wa.me',
+    'facebook.com',
+    't.me',
+    'instagram.com'
+];
 
-  // Recursos esenciales a precargar. Todos locales.
-  var RECURSOS = [
-    "./",
-    "./index.html",
-    "./contacto.html",
-    "./acerca.html",
-    "./css/estilo.css",
-    "./js/carrusel.js",
-    "./js/fecha.js",
-    "./js/navegacion.js",
-    "./js/register-sw.js",
-    "./manifest.webmanifest",
-    "./imágenes/iconos/logo.svg",
-    "./imágenes/iconos/banner.svg",
-    "./imágenes/iconos/whatsapp.svg",
-    "./imágenes/iconos/facebook.svg",
-    "./imágenes/iconos/instagram.svg",
-    "./imágenes/iconos/telegram.svg",
-    "./imágenes/iconos/youtube.svg",
-    "./imágenes/iconos/snapchat.svg",
-    "./imágenes/iconos/messenger.svg",
-    "./imágenes/iconos/correo.svg",
-    "./imágenes/gif/slide-1.jpg",
-    "./imágenes/gif/slide-2.jpg",
-    "./imágenes/gif/slide-3.jpg",
-    "./imágenes/gif/slide-4.jpg",
-    "./imágenes/gif/slide-5.jpg"
-  ];
-
-  self.addEventListener("install", function (event) {
-    event.waitUntil(
-      caches.open(CACHE).then(function (cache) {
-        // Agregamos uno a uno para que un fallo aislado no rompa la instalacion
-        return Promise.all(
-          RECURSOS.map(function (url) {
-            return cache.add(url).catch(function (err) {
-              console.warn("[RizArte SW] No se pudo cachear:", url, err);
-            });
-          })
-        );
-      }).then(function () {
-        return self.skipWaiting();
-      })
+self.addEventListener('install', function (e) {
+    self.skipWaiting();
+    e.waitUntil(
+        caches.open(CACHE).then(function (c) { return c.addAll(APP_SHELL); })
     );
-  });
+});
 
-  self.addEventListener("activate", function (event) {
-    event.waitUntil(
-      caches.keys().then(function (keys) {
-        return Promise.all(
-          keys.map(function (key) {
-            if (key !== CACHE) {
-              return caches.delete(key);
-            }
-            return undefined;
-          })
-        );
-      }).then(function () {
-        return self.clients.claim();
-      })
+self.addEventListener('activate', function (e) {
+    e.waitUntil(
+        caches.keys().then(function (keys) {
+            return Promise.all(
+                keys.filter(function (k) { return k !== CACHE; })
+                    .map(function (k) { return caches.delete(k); })
+            );
+        }).then(function () { return self.clients.claim(); })
     );
-  });
+});
 
-  // Estrategia: cache-first, fallback a red, y opcionalmente cachea nuevas paginas
-  self.addEventListener("fetch", function (event) {
-    var req = event.request;
-    if (req.method !== "GET") return;
+self.addEventListener('fetch', function (e) {
+    if (e.request.method !== 'GET') return;
 
-    // Solo cacheamos peticiones del mismo origen (http/https locales)
-    var url = new URL(req.url);
-    if (url.origin !== self.location.origin) return;
+    // No cachear terceros ni video MP4
+    var url;
+    try { url = new URL(e.request.url); } catch (_) { return; }
+    if (NO_CACHE_HOSTS.some(function (h) { return url.hostname.indexOf(h) !== -1; })) return;
+    if (/\.mp4$/i.test(url.pathname)) return;
 
-    event.respondWith(
-      caches.match(req).then(function (cached) {
-        if (cached) return cached;
-        return fetch(req).then(function (resp) {
-          // Copia valida antes de devolverla
-          var copia = resp.clone();
-          caches.open(CACHE).then(function (cache) {
-            cache.put(req, copia).catch(function () {});
-          });
-          return resp;
-        }).catch(function () {
-          // Si no hay red ni cache, devolvemos el index como fallback
-          return caches.match("./index.html");
-        });
-      })
+    e.respondWith(
+        caches.match(e.request).then(function (cached) {
+            var network = fetch(e.request).then(function (resp) {
+                if (resp && resp.status === 200 && resp.type === 'basic') {
+                    var copy = resp.clone();
+                    caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+                }
+                return resp;
+            }).catch(function () { return cached; });
+
+            return cached || network;
+        })
     );
-  });
-})();
+});

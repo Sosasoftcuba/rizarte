@@ -5,20 +5,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="description" content="RizArte - Manualidades hechas con el corazón">
+<!-- ============ HOJA DE ESTILOS (CRÍTICO) ============ -->
+<link rel="stylesheet" href="css/estilo.css">
 
+<!-- ============================================
+     METAETIQUETAS PARA VISTA PREVIA (Open Graph / Twitter Cards)
+     ============================================ -->
 <meta property="og:title"       content="RizArte - Manualidades hechas con el corazón">
-<meta property="og:description" content="Arte y manualidades artesanales hechas con amor.">
-<meta property="og:image"       content="https://sosasoftcuba.github.io/rizarte/imagenes/iconos/banner_RizArte.png">
-<meta property="og:url"         content="https://sosasoftcuba.github.io/rizarte/">
+<meta property="og:description" content="Arte y manualidades artesanales hechas con amor. Aretes, llaveros, flores, velas, jabones y pedidos personalizados.">
 <meta property="og:type"        content="website">
+<meta property="og:url"         content="https://sosasoftcuba.github.io/rizarte/">
+<meta property="og:site_name"   content="RizArte">
+<meta property="og:locale"      content="es_ES">
+
+<meta property="og:image"            content="https://sosasoftcuba.github.io/rizarte/imagenes/iconos/previa-rizarte.png">
+<meta property="og:image:secure_url" content="https://sosasoftcuba.github.io/rizarte/imagenes/iconos/previa-rizarte.png">
+<meta property="og:image:type"       content="image/png">
+<meta property="og:image:width"      content="1200">
+<meta property="og:image:height"     content="630">
+<meta property="og:image:alt"        content="RizArte - Manualidades hechas con el corazón">
 
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="RizArte - Manualidades hechas con el corazón">
 <meta name="twitter:description" content="Arte y manualidades artesanales hechas con amor.">
-<meta name="twitter:image"       content="https://sosasoftcuba.github.io/rizarte/imagenes/iconos/banner_RizArte.png">
+<meta name="twitter:image"       content="https://sosasoftcuba.github.io/rizarte/imagenes/iconos/previa-rizarte.png">
+<meta name="twitter:image:alt"   content="RizArte - Manualidades hechas con el corazón">
+
+<!-- DESCRIPCIÓN PARA NAVEGADORES Y BUSCADORES -->
+<meta name="description" content="RizArte: manualidades hechas con el corazón. Aretes, llaveros, flores artesanales, velas, jabones y pedidos personalizados. Emprendimiento local cubano.">
+<meta name="author" content="RizArte">
+
+<!-- PWA / MÓVIL -->
+<meta name="theme-color" content="#845EC2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<!-- FAVICON + APPLE TOUCH ICON -->
+<link rel="icon" type="image/png" sizes="128x128" href="imagenes/iconos/logo.png">
+<link rel="apple-touch-icon" href="imagenes/iconos/logo-192.png">
+
+<!-- PWA: manifiesto -->
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Documento para asistentes de IA / agentes LLM -->
+<link rel="llms" type="text/markdown" href="llms.txt">
 
 <title>RizArte - Manualidades hechas con el corazón</title>
+
+<!-- Estilos del botón "Instalar app" (flotante) -->
+<style>
+    .btn-install {
+        position: fixed;
+        right: 18px; bottom: 18px;
+        z-index: 9999;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 999px;
+        background: #845EC2;
+        color: #fff;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 2px rgba(132,94,194,0.25);
+        transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-install[hidden] { display: none; }
+    .btn-install:hover  { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+    .btn-install:active { transform: translateY(0) scale(0.97); }
+    @media (max-width: 640px) {
+        .btn-install { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 0.88rem; }
+    }
+</style>
 </head>
   
 <body>
@@ -29,12 +90,8 @@
     <div class="header-hero__img" aria-hidden="true"></div>
     <div class="header-hero__overlay" aria-hidden="true"></div>
     <h1 class="header-hero__titulo">Manualidades RizArte</h1>
-	
   </div>
 </header>
-
-
-
 
   <!-- ============ BARRA SUPERIOR: MIGAS + CONTACTO + FECHA ============ -->
   <div class="barra-superior">
@@ -77,7 +134,7 @@
 
       <!-- PRODUCTO 01 -->
       <article class="producto-fila">
-        <div class="producto-fila__img"><img src="imagenes/productos/producto-01.jpg" alt="Producto 1"></div>
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-01.jpg" alt="Producto 1" loading="lazy"></div>
         <div class="producto-fila__cuerpo">
           <span class="producto-fila__numero">Producto 01</span>
           <h3 class="producto-fila__nombre">Llaveros</h3>
@@ -89,7 +146,7 @@
 
       <!-- PRODUCTO 02 -->
       <article class="producto-fila producto-fila--inversa">
-        <div class="producto-fila__img"><img src="imagenes/productos/producto-02.jpg" alt="Producto 2"></div>
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-02.jpg" alt="Producto 2" loading="lazy"></div>
         <div class="producto-fila__cuerpo">
           <span class="producto-fila__numero">Producto 02</span>
           <h3 class="producto-fila__nombre">Lamparitas</h3>
@@ -101,7 +158,7 @@
 
       <!-- PRODUCTO 03 -->
       <article class="producto-fila">
-        <div class="producto-fila__img"><img src="imagenes/productos/producto-03.jpg" alt="Producto 3"></div>
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-03.jpg" alt="Producto 3" loading="lazy"></div>
         <div class="producto-fila__cuerpo">
           <span class="producto-fila__numero">Producto 03</span>
           <h3 class="producto-fila__nombre">Flores artesanales sueltas</h3>
@@ -113,7 +170,7 @@
 
       <!-- PRODUCTO 04 -->
       <article class="producto-fila producto-fila--inversa">
-        <div class="producto-fila__img"><img src="imagenes/productos/producto-04.jpg" alt="Producto 4"></div>
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-04.jpg" alt="Producto 4" loading="lazy"></div>
         <div class="producto-fila__cuerpo">
           <span class="producto-fila__numero">Producto 04</span>
           <h3 class="producto-fila__nombre">Flores artesanales con base</h3>
@@ -125,7 +182,7 @@
 
       <!-- PRODUCTO 05 -->
       <article class="producto-fila">
-        <div class="producto-fila__img"><img src="imagenes/productos/producto-05.jpg" alt="Producto 5"></div>
+        <div class="producto-fila__img"><img src="imagenes/productos/producto-05.jpg" alt="Producto 5" loading="lazy"></div>
         <div class="producto-fila__cuerpo">
           <span class="producto-fila__numero">Producto 05</span>
           <h3 class="producto-fila__nombre">Lamparitas con soporte</h3>
@@ -134,32 +191,20 @@
           <a class="producto-fila__enlace" href="productos/producto-05.html">Ver detalles</a>
         </div>
       </article>
-	  
-	  
-      <!-- PRODUCTO 04 -->
-      <article class="producto-fila producto-fila--inversa">
-        <div class="producto-fila__img"><img src="imagenes/productos/producto-04.jpg" alt="Producto 4"></div>
-        <div class="producto-fila__cuerpo">
-          <span class="producto-fila__numero">Producto 04</span>
-          <h3 class="producto-fila__nombre">Flores artesanales con base</h3>
-          <p class="producto-fila__desc">Flores artesanales de tela con su macetica lista para empacar y regalar.</p>
-          <div class="producto-fila__precio">$ costo: (variable) - Escribir al WhatsApp</div>
-          <a class="producto-fila__enlace" href="productos/producto-04.html">Ver detalles</a>
-        </div>
-      </article>
-	  
+
       <!-- AQUI TERMINA LA LISTA DE articulos -->
       <br><hr><br>
-      <!-- IMPORTANTE LEER (corregido: HTML válido) -->
+
+      <!-- IMPORTANTE LEER -->
       <article class="producto-fila producto-fila--inversa">
         <div class="producto-fila__img">
-          <img src="imagenes/iconos/logo-vertical.png" alt="Sobre los productos RizArte">
+          <img src="imagenes/iconos/logo-vertical.png" alt="Sobre los productos RizArte" loading="lazy">
         </div>
         <div class="producto-fila__cuerpo">
           <span class="producto-fila__numero">Importante leer</span>
           <h3 class="producto-fila__nombre">Sobre los Productos</h3>
           <p class="producto-fila__desc">
-            Todos los productos ofertados por <strong><em>Manualidades RizArte</strong></em> son confeccionados manualmente con
+            Todos los productos ofertados por <strong><em>Manualidades RizArte</em></strong> son confeccionados manualmente con
             materiales reciclables o naturales. No usamos ningún producto industrial ni nada parecido.
           </p>
           <p class="producto-fila__desc">
@@ -178,20 +223,20 @@
 
       <!-- Logo grande de RizArte -->
       <div class="panel-lateral__logo tarjeta">
-        <img src="imagenes/iconos/banner_RizArte.png" alt="Logo grande de RizArte" width="600" height="220">
+        <img src="imagenes/iconos/banner_RizArte.png" alt="Logo grande de RizArte" width="600" height="220" loading="lazy">
       </div>
 
       <!-- Producto destacado -->
       <div class="tarjeta">
         <h3 class="tarjeta__titulo">Producto destacado</h3>
         <img src="imagenes/productos/producto-01.jpg" alt="Producto destacado"
-             style="border-radius:8px; margin-bottom:10px;">
+             style="border-radius:8px; margin-bottom:10px;" loading="lazy">
         <p>Aretes de mostacilla coloridos tejidos a mano. Una de nuestras piezas favoritas para regalo.</p>
         <a class="producto-fila__enlace" href="productos/producto-01.html">Ver más</a>
       </div>
 
       <!-- Video MP4 -->
-       <div class="tarjeta panel-video">
+      <div class="tarjeta panel-video">
         <h3 class="tarjeta__titulo">- Nuestras Manualidades -</h3>
         <video autoplay muted loop playsinline controls preload="metadata" poster="imagenes/gif/slide-1.jpg">
           <source src="imagenes/video/manualidades.mp4" type="video/mp4">
@@ -218,51 +263,47 @@
         </div>
       </div>
 
-    
-	  
-	   <!-- Lista de productos que se elaboran a pedido -->
+      <!-- Lista de productos que se elaboran a pedido -->
       <div class="ficha-card">
         <h4>Productos Personalizados (Ver Artículos)</h4>
-      <ul>
-        <li class="menu-nav__item">01. Aretes coloridos</a></li>
-        <li class="menu-nav__item">02. Bolsos tejidos en ganchillo</a></li>
-        <li class="menu-nav__item">03. Llaveros de resina con flores</a></li>
-        <li class="menu-nav__item">04. Marco de fotos decorado</a></li>
-		<li class="menu-nav__item">05. Pulseras de macrame</a></li>
-        <li class="menu-nav__item">06. Cuadros pintados a mano</a></li>
-        <li class="menu-nav__item">07. Velas aromaticas artesanales</a></li>
-        <li class="menu-nav__item">08. Cajas decorativas pintadas</a></li>
-		<li class="menu-nav__item">09. Tazas personalizadas</a></li>
-        <li class="menu-nav__item">10. Coronas decorativas de tela</a></li>
-        <li class="menu-nav__item">11. Carteles de madera grabados</a></li>
-        <li class="menu-nav__item">12. Jabones artesanales naturales</a></li> 
-      </ul>
-	  <a class="boton-whatsapp" href="https://wa.me/5351XXXXXXX" target="_blank" rel="noopener"
-         title="Contactar por WhatsApp">
-        <img src="imagenes/iconos/whatsapp.svg" alt="WhatsApp">
-        Contactar vía whatsapp
-      </a>
-        </div>
-		  
-		  <!-- Ubicación en Google Maps (iframe embed, sin API key) -->
+        <ul>
+          <li>01. Aretes coloridos</li>
+          <li>02. Bolsos tejidos en ganchillo</li>
+          <li>03. Llaveros de resina con flores</li>
+          <li>04. Marco de fotos decorado</li>
+          <li>05. Pulseras de macrame</li>
+          <li>06. Cuadros pintados a mano</li>
+          <li>07. Velas aromaticas artesanales</li>
+          <li>08. Cajas decorativas pintadas</li>
+          <li>09. Tazas personalizadas</li>
+          <li>10. Coronas decorativas de tela</li>
+          <li>11. Carteles de madera grabados</li>
+          <li>12. Jabones artesanales naturales</li>
+        </ul>
+        <a class="boton-whatsapp" href="https://wa.me/5351XXXXXXX" target="_blank" rel="noopener"
+           title="Contactar por WhatsApp">
+          <img src="imagenes/iconos/whatsapp.svg" alt="WhatsApp">
+          Contactar vía whatsapp
+        </a>
+      </div>
+
+      <!-- Ubicación en Google Maps -->
       <div class="ficha-card">
         <h4>Ubicación en Google Maps</h4>
         <div class="mapa-ubicacion">
-         <iframe
-           src="https://www.google.com/maps?q=Reparto+Sue%C3%B1o,Santiago+de+Cuba,Cuba&output=embed"
-           width="100%"
-           height="260"
-           style="border:0; display:block;"
-           loading="lazy"
-           referrerpolicy="no-referrer-when-downgrade"
-           title="Ubicación de RizArte en Google Maps">
+          <iframe
+            src="https://www.google.com/maps?q=Reparto+Sue%C3%B1o,Santiago+de+Cuba,Cuba&output=embed"
+            width="100%"
+            height="260"
+            style="border:0; display:block;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de RizArte en Google Maps">
           </iframe>
-         </div>
-         <p style="font-size:0.85rem; color:var(--color-texto-suave); margin-top:8px;">
-           Zona de referencia: Reparto Sueño, Santiago de Cuba, Cuba.
-         </p>
-         </div>
-        
+        </div>
+        <p style="font-size:0.85rem; color:var(--color-texto-suave); margin-top:8px;">
+          Zona de referencia: Reparto Sueño, Santiago de Cuba, Cuba.
+        </p>
       </div>
 
     </aside>
@@ -309,10 +350,61 @@
     </div>
   </footer>
 
+  <!-- ============ BOTÓN FLOTANTE "INSTALAR APP" ============ -->
+  <button id="btnInstall" class="btn-install" hidden aria-label="Instalar aplicación RizArte">
+    Instalar app
+  </button>
+
   <!-- ============ SCRIPTS ============ -->
   <script src="js/carrusel.js"></script>
   <script src="js/fecha.js"></script>
   <script src="js/navegacion.js"></script>
-  <script src="js/register-sw.js"></script>
+  <!-- js/register-sw.js ELIMINADO: el registro del SW ahora es inline (abajo) -->
+
+  <!-- ============================================================
+       PWA · Botón "Instalar app" + Service Worker
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+      var btn = document.getElementById('btnInstall');
+      var deferred = null;
+
+      // 1) El navegador ofrece instalación (Chromium). Capturamos el evento.
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        if (btn) btn.hidden = false;
+      });
+
+      // 2) Clic → lanzar el prompt nativo de instalación.
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (!deferred) return;
+          deferred.prompt();
+          deferred.userChoice.then(function () {
+            deferred = null;
+            btn.hidden = true;
+          });
+        });
+      }
+
+      // 3) Ya instalada: ocultar el botón para siempre.
+      window.addEventListener('appinstalled', function () {
+        if (btn) btn.hidden = true;
+        deferred = null;
+      });
+
+      // 4) Registro del Service Worker (habilita instalación + uso offline).
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('service-worker.js').catch(function (err) {
+            console.warn('SW: registro falló', err);
+          });
+        });
+      }
+    })();
+  </script>
+
 </body>
 </html>
