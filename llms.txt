@@ -1,58 +1,62 @@
 # Manualidades RizArte
-# Manualidades hechas con el corazon 
+# Manualidades hechas con el corazón
 # Este archivo llms.txt describe el sitio para que los LLMs puedan entenderlo.
 
 >> Nombre: RizArte
->> Tipo: Sitio web estatico de manualidades 
->> Publico: unisex, todas las edades, con acceso a menores
->> Idioma: Espanol
->> Region: Cuba (la fecha se muestra en zona horaria Caracas/Venezuela porque
-   Cuba no ajusto la hora este ano)
->> Tecnologia: HTML + CSS + JS puro, sin frameworks ni build. 100% estatico
+>> Tipo: Sitio web estático de manualidades
+>> Público: unisex, todas las edades, con acceso a menores
+>> Idioma: Español
+>> Región: Cuba (la fecha se muestra en zona horaria Caracas/Venezuela porque Cuba no ajustó la hora este año)
+>> Tecnología: HTML + CSS + JS puro, sin frameworks ni build. 100% estático
 >> Compatibilidad: Firefox 115 (Windows 7) y Android 8 (Samsung)
->> Instalable como PWA (manifest + service worker)
+>> Instalable como PWA (manifest.webmanifest + service-worker.js)
 >> Repositorio destino: GitHub Pages
+>> URL del sitio: https://sosasoftcuba.github.io/rizarte/
 
-## Descripcion General
-Nos especializamos en manualidades pequeñas que se pueden regalar o usar en el día a día: aretes, pulseras, llaveros, marcos, velas aromáticas, 
-jabones naturales, tazas personalizadas y muchas cosas más. También aceptamos pedidos personalizados: si tienes una idea, cuéntanosla y la hacemos realidad.
-Nuestro público es muy amplio: trabajamos para niños, adolescentes, adultos y abuelos. Tenemos productos adecuados para todas las edades y 
-siempre buscamos que sean seguros, útiles y bonitos. 
+## Descripción General
+Nos especializamos en manualidades pequeñas que se pueden regalar o usar en el día a día: aretes, pulseras, llaveros, marcos, velas aromáticas, jabones naturales, tazas personalizadas y muchas cosas más. También aceptamos pedidos personalizados: si tienes una idea, cuéntanosla y la hacemos realidad.
 
-## Paginas principales
-- index.html (Inicio): carrusel de productos, 12 productos alternados y panel lateral.
+Nuestro público es muy amplio: trabajamos para niños, adolescentes, adultos y abuelos. Tenemos productos adecuados para todas las edades y siempre buscamos que sean seguros, útiles y bonitos.
+
+## Páginas principales
+- index.html (Inicio): bienvenida, 5 productos destacados en fila, panel lateral con video, mapa y redes sociales.
+- articulos.html (Artículos): catálogo completo de productos.
 - contacto.html (Contacto): formulario y datos de contacto.
-- acerca.html (Acerca de RizArte): presentacion del emprendimiento.
-- productos/producto-01.html ... productos/producto-12.html: una pagina por producto,
-  todas con la misma estructura (foto, descripcion, precio, botones de contacto,
-  etiquetas de Oferta/Agotado).
+- acerca.html (Acerca de RizArte): presentación del emprendimiento.
+- productos/producto-01.html ... productos/producto-12.html: una página por producto, todas con la misma estructura (foto, descripción, precio, botones de contacto, etiquetas de Oferta/Agotado).
 
 ## Estructura de carpetas
 - /css/estilo.css
-- /css/fonts/ (fuentes Nunito y Quicksand autoalojadas en formato woff2)
-- /js/carrusel.js (cambia el GIF del banner cada 10 segundos)
+- /css/font/DMSerifDisplay-Regular.ttf (fuente local para el nombre de la marca)
+- /js/carrusel.js
 - /js/fecha.js (reloj en vivo, zona horaria America/Caracas)
-- /js/navegacion.js (menu hamburguesa + resaltado de enlace activo)
-- /js/register-sw.js (registro del service worker para PWA)
-- /improductos/ (12 imagenes ficticias; el usuario las sustituira)
-- /imágenes/gif/ (5 slides del carrusel)
-- /imágenes/video/manualidades.mp4 (video corto)
-- /imágenes/iconos/ (iconos SVG de redes sociales + logo + banner)
+- /js/navegacion.js (menú hamburguesa + resaltado de enlace activo)
+- /imagenes/productos/ (12 imágenes de productos)
+- /imagenes/gif/ (5 slides del carrusel)
+- /imagenes/video/manualidades.mp4 (video corto)
+- /imagenes/iconos/ (iconos SVG de redes sociales + logos + banner + previa para redes sociales)
 - manifest.webmanifest (PWA)
 - service-worker.js (offline)
 - llms.txt (este archivo)
 
 ## Contacto del negocio 
-- WhatsApp: (+53) 51XX-XXXX (placeholder, el usuario pondra el real)
+- WhatsApp: (+53) 51XX-XXXX (placeholder, el usuario pondrá el real)
 - Correo: sosasoftcuba@gmail.com
 - Redes: Facebook, Instagram, Telegram, YouTube, Snapchat
 
-## Notas de diseno
-- Paleta: crema, turquesa, coral, amarillo, violeta - llamativa pero apta para menores.
-- Tipografias redondeadas para un tono amable.
+## Notas de diseño
+- Paleta: crema, azul, amarillo, coral, violeta - llamativa pero apta para menores.
+- Tipografía principal: Arial, Helvetica, Trebuchet MS (fuentes del sistema, sin descargas).
+- Tipografía de marca: DMSerifDisplay (autoalojada localmente).
 - Responsive mobile-first, sin anchos fijos. Prioriza Samsung Android 8.
-- Todo el contenido se sirve de forma local excepto las integraciones a redes
-  sociales externas y el registro del service worker para PWA.
+- Todo el contenido se sirve de forma local excepto las integraciones a redes sociales externas (WhatsApp, Facebook, Telegram), el mapa de Google Maps y el registro del Service Worker para PWA.
+
+## PWA e Instalación
+- El sitio es instalable en Chrome/Edge/Android mediante el botón flotante "Instalar app".
+- El botón solo aparece si el navegador soporta la instalación (evento `beforeinstallprompt`).
+- El Service Worker (`service-worker.js`) precarga el app shell y usa estrategia stale-while-revalidate.
+- Excluye de caché el video MP4, el iframe de Google Maps y enlaces externos (WhatsApp, Facebook, etc.).
+- Vista previa para redes sociales: `imagenes/iconos/previa_rizarte.png` (1200x630 px).
 
 ## Productos (12)
 01. Aretes coloridos 
@@ -61,9 +65,9 @@ siempre buscamos que sean seguros, útiles y bonitos.
 04. Marco de fotos decorado 
 05. Pulseras de macrame 
 06. Cuadros pintados a mano 
-07. Velas aromaticas artesanales 
+07. Velas aromáticas artesanales
 08. Cajas decorativas pintadas
 09. Tazas personalizadas 
 10. Coronas decorativas de tela 
 11. Carteles de madera grabados 
-12. Jabones artesanales naturales 
+12. Jabones artesanales naturales
