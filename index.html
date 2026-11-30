@@ -53,7 +53,6 @@
 <title>RizArte - Manualidades hechas con el corazón</title>
 
 <!-- Estilos del botón "Instalar app" (flotante) -->
-<style>
     .btn-install {
         position: fixed;
         right: 18px; bottom: 18px;
@@ -64,22 +63,16 @@
         padding: 12px 18px;
         border: 0;
         border-radius: 999px;
-        background: #845EC2;
-        color: #fff;
+        background: #FFD400; /* Amarillo */
+        color: #000000;      /* Letras negras */
         font-family: inherit;
         font-weight: 600;
         font-size: 0.95rem;
         cursor: pointer;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 2px rgba(132,94,194,0.25);
+        /* Sombra ajustada al amarillo */
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 2px rgba(255, 212, 0, 0.4);
         transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .btn-install[hidden] { display: none; }
-    .btn-install:hover  { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
-    .btn-install:active { transform: translateY(0) scale(0.97); }
-    @media (max-width: 640px) {
-        .btn-install { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 0.88rem; }
-    }
-</style>
 </head>
   
 <body>
